@@ -4,3 +4,7 @@ framework module YKOCFramework {
 
   module * { export * }
 }
+
+module YKOCFramework.Swift {
+  header "YKOCFramework-Swift.h"
+}

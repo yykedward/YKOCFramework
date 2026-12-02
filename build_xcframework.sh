@@ -6,6 +6,8 @@ set -euo pipefail
 #
 # Builds a universal XCFramework for iOS device (arm64) and
 # simulator (arm64 + x86_64), then packages for distribution.
+# The framework is mixed Objective-C / Swift: Swift slices are
+# built with library evolution and verified before packaging.
 # ============================================================
 
 readonly PROJECT_NAME="YKOCFramework"
@@ -94,6 +96,8 @@ build_for_sdk() {
 
     log_info "Building ${label}..."
 
+    # BUILD_LIBRARY_FOR_DISTRIBUTION emits the .swiftinterface that Swift
+    # consumers need; the framework must not embed the Swift runtime.
     xcodebuild build \
         -project "${PROJECT_PATH}" \
         -scheme "${SCHEME_NAME}" \
@@ -102,6 +106,7 @@ build_for_sdk() {
         -derivedDataPath "${DERIVED_DATA}" \
         SKIP_INSTALL=NO \
         BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO \
         ONLY_ACTIVE_ARCH=NO \
         CODE_SIGNING_ALLOWED=NO
 
@@ -121,6 +126,8 @@ framework_path_for_sdk() {
 verify_framework() {
     local fw="$1"
     local label="$2"
+    shift 2
+    local arch
 
     log_info "Verifying ${label} framework..."
 
@@ -147,9 +154,47 @@ verify_framework() {
         exit 1
     fi
 
+    for arch in "$@"; do
+        if ! lipo -verify_arch "${arch}" "${binary}" >/dev/null 2>&1; then
+            log_error "${label} binary is missing architecture: ${arch}"
+            exit 1
+        fi
+    done
+
     local size
     size=$(wc -c < "${binary}" | tr -d ' ')
     log_success "${label} framework OK (binary: ${size} bytes)"
+}
+
+# A distributed framework that contains Swift must ship its Swift module and a
+# .swiftinterface (library evolution), and its module map must expose the public
+# umbrella header. Catch regressions here instead of in a consuming app.
+verify_swift_module() {
+    local fw="$1"
+    local label="$2"
+    local module_dir="${fw}/Modules/${PROJECT_NAME}.swiftmodule"
+    local modulemap="${fw}/Modules/module.modulemap"
+
+    log_info "Verifying ${label} Swift module..."
+
+    if [ ! -d "${module_dir}" ]; then
+        log_error "Swift module directory missing: ${module_dir}"
+        exit 1
+    fi
+
+    local interfaces
+    interfaces=$(find "${module_dir}" -maxdepth 1 -name '*.swiftinterface' | wc -l | tr -d ' ')
+    if [ "${interfaces}" -eq 0 ]; then
+        log_error "No .swiftinterface in ${module_dir} — BUILD_LIBRARY_FOR_DISTRIBUTION=YES is required"
+        exit 1
+    fi
+
+    if [ ! -f "${modulemap}" ] || ! grep -q "umbrella header \"${PROJECT_NAME}.h\"" "${modulemap}"; then
+        log_error "Module map does not expose umbrella header ${PROJECT_NAME}.h: ${modulemap}"
+        exit 1
+    fi
+
+    log_success "${label} Swift module OK (${interfaces} swiftinterface files)"
 }
 
 # ============================================================
@@ -204,13 +249,15 @@ main() {
     build_for_sdk "iphoneos" "Device (arm64)"
     local device_fw
     device_fw=$(framework_path_for_sdk "iphoneos")
-    verify_framework "${device_fw}" "Device"
+    verify_framework "${device_fw}" "Device" arm64
+    verify_swift_module "${device_fw}" "Device"
 
     # 4. build simulator (arm64 + x86_64)
     build_for_sdk "iphonesimulator" "Simulator (arm64, x86_64)"
     local sim_fw
     sim_fw=$(framework_path_for_sdk "iphonesimulator")
-    verify_framework "${sim_fw}" "Simulator"
+    verify_framework "${sim_fw}" "Simulator" arm64 x86_64
+    verify_swift_module "${sim_fw}" "Simulator"
 
     # 5. package
     mkdir -p "${OUTPUT_DIR}"

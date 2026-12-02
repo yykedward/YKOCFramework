@@ -1,0 +1,25 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "YKOCFramework",
+    "printedName": "YKOCFramework",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "CryptoKit",
+        "printedName": "CryptoKit",
+        "declKind": "Import",
+        "moduleName": "YKOCFramework"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "YKOCFramework"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": []
+}

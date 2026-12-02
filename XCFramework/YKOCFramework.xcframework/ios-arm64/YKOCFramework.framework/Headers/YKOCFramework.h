@@ -2,12 +2,8 @@
 //  YKOCFramework.h
 //  YKOCFramework
 //
-//  Created by edward on 2021/12/12.
+//  Umbrella header: exposes the public API in YKFramework.h to the framework module.
 //
-// version 1.2.0
 
 #import <Foundation/Foundation.h>
-
-#import "YKConfig.h"
-
-#import "YKOnlineConfig.h"
+#import "YKFramework.h"

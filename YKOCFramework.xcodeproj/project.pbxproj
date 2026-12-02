@@ -21,8 +21,10 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		2BD82F2E30BFDF0C00ECF084 /* YKFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BD82F1230BFDF0C00ECF084 /* YKFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		2BD82F3030BFDF0C00ECF084 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2BD82F0330BFDF0C00ECF084 /* PrivacyInfo.xcprivacy */; };
+		2BD82FBB30BFDF0C00ECF084 /* YKOCFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BD82FBA30BFDF0C00ECF084 /* YKOCFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		2BEE8C96276517020076EFC2 /* YKOCFramework.docc in Sources */ = {isa = PBXBuildFile; fileRef = 2BEE8C95276517020076EFC2 /* YKOCFramework.docc */; };
-		2BEE8C97276517020076EFC2 /* YKOCFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BEE8C94276517020076EFC2 /* YKOCFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		99512B6C2A06038F00B25175 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99512B6B2A06038F00B25175 /* CoreFoundation.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		99512B6E2A06039800B25175 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99512B6D2A06039800B25175 /* UIKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		99512B702A06039C00B25175 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99512B6F2A06039C00B25175 /* Security.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
@@ -30,8 +32,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2BD82F0330BFDF0C00ECF084 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2BD82F1230BFDF0C00ECF084 /* YKFramework.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YKFramework.h; sourceTree = "<group>"; };
+		2BD82FBA30BFDF0C00ECF084 /* YKOCFramework.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YKOCFramework.h; sourceTree = "<group>"; };
 		2BEE8C91276517020076EFC2 /* YKOCFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = YKOCFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		2BEE8C94276517020076EFC2 /* YKOCFramework.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YKOCFramework.h; sourceTree = "<group>"; };
 		2BEE8C95276517020076EFC2 /* YKOCFramework.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = YKOCFramework.docc; sourceTree = "<group>"; };
 		99512B6B2A06038F00B25175 /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.1.sdk/System/Library/Frameworks/CoreFoundation.framework; sourceTree = DEVELOPER_DIR; };
 		99512B6D2A06039800B25175 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.1.sdk/System/iOSSupport/System/Library/Frameworks/UIKit.framework; sourceTree = DEVELOPER_DIR; };
@@ -74,7 +78,9 @@
 		2BEE8C93276517020076EFC2 /* YKOCFramework */ = {
 			isa = PBXGroup;
 			children = (
-				2BEE8C94276517020076EFC2 /* YKOCFramework.h */,
+				2BD82F0330BFDF0C00ECF084 /* PrivacyInfo.xcprivacy */,
+				2BD82F1230BFDF0C00ECF084 /* YKFramework.h */,
+				2BD82FBA30BFDF0C00ECF084 /* YKOCFramework.h */,
 				2BEE8C95276517020076EFC2 /* YKOCFramework.docc */,
 			);
 			path = YKOCFramework;
@@ -98,7 +104,8 @@
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2BEE8C97276517020076EFC2 /* YKOCFramework.h in Headers */,
+				2BD82F2E30BFDF0C00ECF084 /* YKFramework.h in Headers */,
+				2BD82FBB30BFDF0C00ECF084 /* YKOCFramework.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,6 +141,7 @@
 				TargetAttributes = {
 					2BEE8C90276517020076EFC2 = {
 						CreatedOnToolsVersion = 13.1;
+						LastSwiftMigration = 2700;
 					};
 					2BEE8C9F276518280076EFC2 = {
 						CreatedOnToolsVersion = 13.1;
@@ -164,6 +172,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2BD82F3030BFDF0C00ECF084 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,6 +181,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		2BEE8CA32765183F0076EFC2 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
@@ -185,7 +195,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#!/bin/bash\n\n# ===================== 配置项（根据你的工程修改） =====================\nPROJECT_NAME=\"YKOCFramework\" # 改为你的工程名\nPROJECT_PATH=\"./${PROJECT_NAME}.xcodeproj\"\nBUILD_DIR=\"./build\"\nOUTPUT_DIR=\"./XCFramework\"\nTARGET_NAME=\"YKOCFramework\" # 改为你的target名\n# =====================================================================\n\n# ========== 新增：防并发 - 检查是否有xcodebuild进程在运行 ==========\nif pgrep -x \"xcodebuild\" > /dev/null; then\n    echo \"⚠️ 发现有xcodebuild进程正在运行，先终止它...\"\n    killall xcodebuild\n    sleep 2 # 等待进程终止\nfi\n\n# ========== 新增：清理Xcode的DerivedData临时目录（可选，按需开启） ==========\n# 注意：替换为你自己的DerivedData路径，或注释掉这行（上面已手动删除过可忽略）\n# rm -rf /Users/edward/Library/Developer/Xcode/DerivedData/YKOCFramework-*\n\n# 1. 清理之前的编译产物（保留原有逻辑）\nrm -rf \"${BUILD_DIR}\"\nrm -rf \"${OUTPUT_DIR}\"\n\n# 2. 编译真机版本（原有逻辑，建议添加 -quiet 减少日志，可选）\nxcodebuild -project \"${PROJECT_PATH}\" -scheme \"${TARGET_NAME}\" -configuration Release -sdk iphoneos \\\n            BUILD_DIR=\"${BUILD_DIR}\" \\\n            BUILD_ROOT=\"${BUILD_DIR}\" \\\n            SKIP_INSTALL=NO \\\n            BUILD_LIBRARY_FOR_DISTRIBUTION=YES \\\n            -quiet # 新增：静默编译，减少日志干扰\n\n# 3. 编译模拟器版本（原有逻辑，添加 -quiet）\nxcodebuild -project \"${PROJECT_PATH}\" -scheme \"${TARGET_NAME}\" -configuration Release -sdk iphonesimulator \\\n            BUILD_DIR=\"${BUILD_DIR}\" \\\n            BUILD_ROOT=\"${BUILD_DIR}\" \\\n            SKIP_INSTALL=NO \\\n            BUILD_LIBRARY_FOR_DISTRIBUTION=YES \\\n            -quiet # 新增：静默编译\n\n# 4. 合并为XCFramework（原有逻辑）\nxcodebuild -create-xcframework \\\n            -framework \"${BUILD_DIR}/Release-iphoneos/${TARGET_NAME}.framework\" \\\n            -framework \"${BUILD_DIR}/Release-iphonesimulator/${TARGET_NAME}.framework\" \\\n            -output \"${OUTPUT_DIR}/${TARGET_NAME}.xcframework\"\n\n# 5. 清理临时文件（原有逻辑）\nrm -rf \"${BUILD_DIR}\"\n\n# 6. 提示完成\necho \"✅ XCFramework已生成，路径：${OUTPUT_DIR}/${TARGET_NAME}.xcframework\"\n";
+			shellScript = "cd \"${SRCROOT}\" && exec ./build_xcframework.sh";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -322,6 +332,7 @@
 		2BEE8C9B276517020076EFC2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
@@ -342,6 +353,8 @@
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -349,6 +362,7 @@
 		2BEE8C9C276517020076EFC2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
@@ -369,6 +383,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
