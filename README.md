@@ -17,13 +17,33 @@ This repository distributes the prebuilt
 
 - iOS 15.0 or later.
 - A host that can link Swift; AES-256-GCM is implemented with CryptoKit.
+- With Swift Package Manager, the bundled binary was built with Xcode 27 / Swift 6.4;
+  importing it from Swift requires a compiler at least as new.
 
 ## Installation
+
+### CocoaPods
 
 ```ruby
 platform :ios, '15.0'
 use_frameworks!
 pod 'YKOCFramework'
+```
+
+### Swift Package Manager
+
+1.4.1 is the first release that supports Swift Package Manager:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/yykedward/YKOCFramework.git", from: "1.4.1")
+]
+```
+
+Add the product to your target:
+
+```swift
+.product(name: "YKOCFramework", package: "YKOCFramework")
 ```
 
 Objective-C:
@@ -229,6 +249,9 @@ XCFramework when the source files are present in the working tree. It builds wit
 `BUILD_LIBRARY_FOR_DISTRIBUTION=YES` and verifies the Swift module and
 `.swiftinterface`, the umbrella module map, and both slice architectures before
 packaging. `YKOCFramework/PrivacyInfo.xcprivacy` is embedded in the framework.
+
+`XCFramework/YKOCFramework.xcframework.zip` is the same framework packaged for the
+Swift Package Manager binary target declared in `Package.swift`.
 
 ## Author
 

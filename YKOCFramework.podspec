@@ -1,7 +1,7 @@
 
 Pod::Spec.new do |spec|
   spec.name         = "YKOCFramework"
-  spec.version      = "1.4.0"
+  spec.version      = "1.4.1"
   spec.summary      = "Server-encrypted config and an encrypted local analytics sink, without network or encryption APIs."
   spec.description  = <<-DESC
 YKOCFramework reads a server-encrypted online_config.yk with the device RSA key,
