@@ -17,8 +17,8 @@ This repository distributes the prebuilt
 
 - iOS 15.0 or later.
 - A host that can link Swift; AES-256-GCM is implemented with CryptoKit.
-- With Swift Package Manager, the bundled binary was built with Xcode 27 / Swift 6.4;
-  importing it from Swift requires a compiler at least as new.
+- The bundled binary was built with Xcode 27 / Swift 6.4; Swift consumers
+  (CocoaPods or Swift Package Manager) need a compiler at least as new.
 
 ## Installation
 
